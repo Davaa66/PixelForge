@@ -1,0 +1,82 @@
+/* Palet tema: warna asli Game Boy */
+:root {
+  --ink: #0f380f;
+  --moss: #306230;
+  --leaf: #8bac0f;
+  --paper: #9bbc0f;
+  --pixel-font: 'Press Start 2P', monospace;
+  --body-font: 'VT323', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body-font);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.topbar { padding: 20px 24px 8px; }
+.topbar h1 { font-family: var(--pixel-font); font-size: 1.5rem; margin: 0 0 8px; color: var(--paper); }
+.topbar p { margin: 0; color: var(--leaf); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 300px;
+  gap: 16px;
+  padding: 16px 24px 32px;
+}
+
+.controls, .info, figure {
+  background: var(--moss);
+  border: 3px solid var(--leaf);
+  padding: 14px;
+  margin: 0;
+}
+
+.field { display: block; margin-bottom: 14px; }
+.field input[type="range"], .field select, .field input[type="file"] { width: 100%; margin-top: 6px; }
+.field.check { display: flex; gap: 8px; align-items: center; }
+
+select, input[type="file"]::file-selector-button, button {
+  font-family: var(--body-font);
+  font-size: 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+input[type="range"] { accent-color: var(--paper); }
+
+.buttons { display: flex; gap: 10px; }
+.buttons button { flex: 1; padding: 8px; }
+button:hover { background: var(--leaf); }
+
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+
+.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+figcaption { font-family: var(--pixel-font); font-size: 0.65rem; margin-bottom: 10px; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+  image-rendering: pixelated; /* hasil tetap kotak-kotak tajam */
+}
+
+.info h2 { font-family: var(--pixel-font); font-size: 0.8rem; margin: 0 0 12px; }
+.info h3 { font-size: 1.2rem; margin: 14px 0 4px; color: var(--paper); }
+.info table { border-collapse: collapse; }
+.info td { border: 2px solid var(--leaf); padding: 2px 8px; text-align: center; }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch { width: 28px; height: 28px; border: 2px solid var(--paper); }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: 1fr; }
+}

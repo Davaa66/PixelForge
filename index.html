@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelForge: Retro Sprite Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>PixelForge</h1>
+    <p>Retro Sprite Workshop: tempa fotomu jadi sprite 8-bit</p>
+  </header>
+
+  <main class="layout">
+    <section class="controls" aria-label="Kontrol">
+      <label class="field">Unggah foto (PNG/JPG/JPEG)
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+      </label>
+
+      <label class="field">Lebar grid sprite: <output id="gridWOut">48</output> px
+        <input type="range" id="gridW" min="16" max="128" step="1" value="48">
+      </label>
+
+      <label class="field">Palet warna
+        <select id="paletteSelect"></select>
+      </label>
+
+      <label class="field">Brightness: <output id="brightOut">0</output>
+        <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+      </label>
+
+      <label class="field">Contrast: <output id="contrastOut">1.0</output>
+        <input type="range" id="contrast" min="0.5" max="2" step="0.1" value="1">
+      </label>
+
+      <label class="field check">
+        <input type="checkbox" id="outlineOn" checked> Outline hitam
+      </label>
+
+      <label class="field">Threshold tepi: <output id="edgeOut">100</output>
+        <input type="range" id="edgeThreshold" min="10" max="400" step="5" value="100">
+      </label>
+
+      <label class="field">Ketebalan outline (SE): <output id="seOut">3</output>x<output id="seOut2">3</output>
+        <input type="range" id="seSize" min="1" max="5" step="2" value="3">
+      </label>
+
+      <label class="field">Skala tampilan hasil: <output id="scaleOut">8</output>x
+        <input type="range" id="scale" min="1" max="16" step="1" value="8">
+      </label>
+
+      <div class="buttons">
+        <button id="resetBtn" type="button">Reset</button>
+        <button id="downloadBtn" type="button">Unduh PNG</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Perbandingan citra">
+      <figure>
+        <figcaption>Citra Asli</figcaption>
+        <canvas id="canvasOriginal" width="320" height="240"></canvas>
+      </figure>
+      <figure>
+        <figcaption>Citra Hasil (Sprite)</figcaption>
+        <canvas id="canvasResult" width="320" height="240"></canvas>
+      </figure>
+    </section>
+
+    <aside class="info" aria-label="Informasi teknis">
+      <h2>Info Teknis</h2>
+      <div id="infoPanel">Unggah foto untuk melihat informasi teknis.</div>
+    </aside>
+  </main>
+
+  <!-- Urutan penting: modul dulu, main.js paling akhir -->
+  <script src="js/geometry.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/edge.js"></script>
+  <script src="js/morphology.js"></script>
+  <script src="js/info-panel.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

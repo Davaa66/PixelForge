@@ -17,7 +17,13 @@ Buka folder di VS Code, klik kanan `index.html`, pilih **Open with Live Server**
 | 5 | Morfologi (P11), panel info, pengujian, dokumentasi | `js/morphology.js`, `js/info-panel.js`, `docs/` |
 
 Nama dan NPM anggota: 
-Reza Juansyahputra | 251705105
+| Anggota | Nama | NPM |
+|---|---|---|
+| 1 | _(nama)_ | _(npm)_ |
+| 2 | Reza Juansyahputra | 2517051052 |
+| 3 | _(nama)_ | _(npm)_ |
+| 4 | _(nama)_ | _(npm)_ |
+| 5 | _(nama)_ | _(npm)_ |
 
 ## Kontrak fungsi (jangan ubah nama/parameter tanpa diskusi)
 

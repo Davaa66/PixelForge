@@ -13,7 +13,7 @@ let originalData = null;
 
 const DEFAULTS = {
   gridW: 48, paletteSelect: 'gameboy', brightness: 0, contrast: 1,
-  outlineOn: true, edgeThreshold: 100, seSize: 3, scale: 8
+  outlineOn: true, flipOn: false, edgeThreshold: 100, seSize: 3, scale: 8
 };
 
 function fillPaletteSelect() {
@@ -69,6 +69,7 @@ function runPipeline() {
   const brightness = Number($('brightness').value);
   const contrast = Number($('contrast').value);
   const outlineOn = $('outlineOn').checked;
+  const flipOn = $('flipOn').checked;
   const edgeThr = Number($('edgeThreshold').value);
   const seSize = Number($('seSize').value);
   const scale = Number($('scale').value);
@@ -85,6 +86,7 @@ function runPipeline() {
     sprite = applyOutline(sprite, mask, palette);
   }
 
+  if (flipOn) sprite = flipHorizontal(sprite);
   const big = upscale(sprite, scale);
   canvasResult.width = big.width;
   canvasResult.height = big.height;
@@ -115,6 +117,7 @@ Object.keys(outputs).forEach((id) => {
 });
 $('paletteSelect').addEventListener('change', runPipeline);
 $('outlineOn').addEventListener('change', runPipeline);
+$('flipOn').addEventListener('change', runPipeline);
 
 function applyDefaults() {
   $('gridW').value = DEFAULTS.gridW;
@@ -122,6 +125,7 @@ function applyDefaults() {
   $('brightness').value = DEFAULTS.brightness;
   $('contrast').value = DEFAULTS.contrast;
   $('outlineOn').checked = DEFAULTS.outlineOn;
+  $('flipOn').checked = DEFAULTS.flipOn;
   $('edgeThreshold').value = DEFAULTS.edgeThreshold;
   $('seSize').value = DEFAULTS.seSize;
   $('scale').value = DEFAULTS.scale;

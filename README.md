@@ -11,7 +11,7 @@ Buka folder di VS Code, klik kanan `index.html`, pilih **Open with Live Server**
 | Anggota | Tugas | File (hanya edit file milik sendiri) |
 |---|---|---|
 | 1 | UI/UX dan integrasi pipeline | `index.html`, `css/style.css`, `js/main.js` |
-| 2 | Transformasi Geometri (P7) | `js/geometry.js` |
+| 2 |Reza Juansyahputra | 2517051052| Transformasi Geometri (P7) | `js/geometry.js` |
 | 3 | Konversi Warna, Binerisasi, Operasi Piksel (P3, P5) | `js/color.js` |
 | 4 | Edge Detection Sobel (P9-10) | `js/edge.js` |
 | 5 | Morfologi (P11), panel info, pengujian, dokumentasi | `js/morphology.js`, `js/info-panel.js`, `docs/` |

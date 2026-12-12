@@ -1,5 +1,5 @@
 /* =========================================================
-   main.js  |  PEMILIK: Anggota 1  |  UI & penyambung pipeline
+   main.js  |  PEMILIK: Dava Bagas M  |  UI & penyambung pipeline
    ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -9,15 +9,13 @@ const canvasResult = $('canvasResult');
 const ctxOriginal = canvasOriginal.getContext('2d', { willReadFrequently: true });
 const ctxResult = canvasResult.getContext('2d');
 
-let originalData = null; // ImageData citra asli
+let originalData = null;
 
-// Nilai awal kontrol (dipakai tombol Reset)
 const DEFAULTS = {
   gridW: 48, paletteSelect: 'gameboy', brightness: 0, contrast: 1,
   outlineOn: true, edgeThreshold: 100, seSize: 3, scale: 8
 };
 
-/* ---------- Isi dropdown palet dari PALETTES (color.js) ---------- */
 function fillPaletteSelect() {
   const sel = $('paletteSelect');
   sel.innerHTML = '';
@@ -29,13 +27,11 @@ function fillPaletteSelect() {
   });
 }
 
-/* ---------- Upload gambar ---------- */
 $('fileInput').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const img = new Image();
   img.onload = () => {
-    // Batasi sisi terpanjang agar proses tetap cepat
     const maxSide = 800;
     const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
     const w = Math.round(img.width * ratio);
@@ -50,8 +46,6 @@ $('fileInput').addEventListener('change', (e) => {
   img.src = URL.createObjectURL(file);
 });
 
-/* ---------- Gabungkan outline ke citra ---------- */
-// Piksel mask bernilai 255 diganti warna tergelap palet.
 function applyOutline(image, mask, palette) {
   const out = new ImageData(new Uint8ClampedArray(image.data), image.width, image.height);
   const dark = palette.reduce((a, b) => (a[0] + a[1] + a[2] <= b[0] + b[1] + b[2] ? a : b));
@@ -66,7 +60,6 @@ function applyOutline(image, mask, palette) {
   return out;
 }
 
-/* ---------- Pipeline utama ---------- */
 function runPipeline() {
   if (!originalData) return;
 
@@ -80,14 +73,11 @@ function runPipeline() {
   const seSize = Number($('seSize').value);
   const scale = Number($('scale').value);
 
-  // 1. Downscale (A2)
   const small = downscale(originalData, gridW);
 
-  // 2. Brightness/contrast lalu kuantisasi palet (A3)
   const adjusted = adjustBrightnessContrast(small, brightness, contrast);
   let sprite = quantizePalette(adjusted, palette);
 
-  // 3. Outline: grayscale (A3) -> Sobel (A4) -> dilate (A5)
   if (outlineOn) {
     const gray = toGrayscale(small);
     let mask = sobelEdge(gray, edgeThr);
@@ -95,13 +85,11 @@ function runPipeline() {
     sprite = applyOutline(sprite, mask, palette);
   }
 
-  // 4. Upscale (A2) lalu tampilkan
   const big = upscale(sprite, scale);
   canvasResult.width = big.width;
   canvasResult.height = big.height;
   ctxResult.putImageData(big, 0, 0);
 
-  // 5. Panel info (A5)
   renderInfoPanel({
     gridW: small.width,
     gridH: small.height,
@@ -114,7 +102,6 @@ function runPipeline() {
   });
 }
 
-/* ---------- Kontrol: tampilkan nilai + jalankan ulang pipeline ---------- */
 const outputs = {
   gridW: ['gridWOut'], brightness: ['brightOut'], contrast: ['contrastOut'],
   edgeThreshold: ['edgeOut'], seSize: ['seOut', 'seOut2'], scale: ['scaleOut']
@@ -129,7 +116,6 @@ Object.keys(outputs).forEach((id) => {
 $('paletteSelect').addEventListener('change', runPipeline);
 $('outlineOn').addEventListener('change', runPipeline);
 
-/* ---------- Reset ---------- */
 function applyDefaults() {
   $('gridW').value = DEFAULTS.gridW;
   $('paletteSelect').value = DEFAULTS.paletteSelect;
@@ -149,7 +135,6 @@ $('resetBtn').addEventListener('click', () => {
   runPipeline();
 });
 
-/* ---------- Unduh PNG ---------- */
 $('downloadBtn').addEventListener('click', () => {
   if (!originalData) return;
   canvasResult.toBlob((blob) => {
@@ -161,6 +146,5 @@ $('downloadBtn').addEventListener('click', () => {
   }, 'image/png');
 });
 
-/* ---------- Mulai ---------- */
 fillPaletteSelect();
 applyDefaults();

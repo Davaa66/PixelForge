@@ -1,9 +1,8 @@
-/* Palet tema: warna asli Game Boy */
 :root {
-  --ink: #0f380f;
-  --moss: #306230;
-  --leaf: #8bac0f;
-  --paper: #9bbc0f;
+  --ink: #1b1f2b;
+  --moss: #272d3d;
+  --leaf: #8f9bb8;
+  --paper: #dfe4f0;
   --pixel-font: 'Press Start 2P', monospace;
   --body-font: 'VT323', 'Courier New', monospace;
 }
@@ -66,7 +65,7 @@ canvas {
   width: 100%;
   height: auto;
   background: var(--ink);
-  image-rendering: pixelated; /* hasil tetap kotak-kotak tajam */
+  image-rendering: pixelated;
 }
 
 .info h2 { font-family: var(--pixel-font); font-size: 0.8rem; margin: 0 0 12px; }

@@ -20,6 +20,7 @@
       <label class="field">Unggah foto (PNG/JPG/JPEG)
         <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
       </label>
+      <button id="sampleBtn" type="button" class="wide">Pakai gambar contoh</button>
 
       <label class="field">Lebar grid sprite: <output id="gridWOut">48</output> px
         <input type="range" id="gridW" min="16" max="128" step="1" value="48">
@@ -33,7 +34,7 @@
         <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
       </label>
 
-      <label class="field">Contrast: <output id="contrastOut">1.0</output>
+      <label class="field">Contrast: <output id="contrastOut">1</output>
         <input type="range" id="contrast" min="0.5" max="2" step="0.1" value="1">
       </label>
 
@@ -57,9 +58,18 @@
         <input type="range" id="scale" min="1" max="16" step="1" value="8">
       </label>
 
+      <label class="field">Tahap yang ditampilkan
+        <select id="viewMode">
+          <option value="sprite">Sprite akhir</option>
+          <option value="gray">Grayscale</option>
+          <option value="edges">Peta tepi Sobel</option>
+          <option value="dilated">Peta tepi + dilation</option>
+        </select>
+      </label>
+
       <div class="buttons">
         <button id="resetBtn" type="button">Reset</button>
-        <button id="downloadBtn" type="button">Unduh PNG</button>
+        <button id="downloadBtn" type="button" disabled>Unduh PNG</button>
       </div>
     </section>
 
@@ -72,6 +82,7 @@
         <figcaption>Citra Hasil (Sprite)</figcaption>
         <canvas id="canvasResult" width="320" height="240"></canvas>
       </figure>
+      <p id="status" class="status" role="status" aria-live="polite">Unggah foto atau seret file ke sini untuk mulai.</p>
     </section>
 
     <aside class="info" aria-label="Informasi teknis">

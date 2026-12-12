@@ -3,6 +3,7 @@
   --moss: #272d3d;
   --leaf: #8f9bb8;
   --paper: #dfe4f0;
+  --alert: #ff9b9b;
   --pixel-font: 'Press Start 2P', monospace;
   --body-font: 'VT323', 'Courier New', monospace;
 }
@@ -27,6 +28,7 @@ body {
   grid-template-columns: 280px minmax(0, 1fr) 300px;
   gap: 16px;
   padding: 16px 24px 32px;
+  align-items: start;
 }
 
 .controls, .info, figure {
@@ -35,6 +37,8 @@ body {
   padding: 14px;
   margin: 0;
 }
+
+.controls, .info { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 
 .field { display: block; margin-bottom: 14px; }
 .field input[type="range"], .field select, .field input[type="file"] { width: 100%; margin-top: 6px; }
@@ -52,13 +56,24 @@ select, input[type="file"]::file-selector-button, button {
 
 input[type="range"] { accent-color: var(--paper); }
 
+.wide { width: 100%; margin-bottom: 14px; }
 .buttons { display: flex; gap: 10px; }
 .buttons button { flex: 1; padding: 8px; }
-button:hover { background: var(--leaf); }
+button:hover:not(:disabled) { background: var(--leaf); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 :focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
 
-.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-content: start;
+  border: 3px dashed transparent;
+  padding: 4px;
+}
+.stage.dragging { border-color: var(--paper); background: rgba(223, 228, 240, 0.06); }
+
 figcaption { font-family: var(--pixel-font); font-size: 0.65rem; margin-bottom: 10px; }
 
 canvas {
@@ -67,6 +82,9 @@ canvas {
   background: var(--ink);
   image-rendering: pixelated;
 }
+
+.status { grid-column: 1 / -1; margin: 0; color: var(--leaf); min-height: 1.4em; }
+.status.error { color: var(--alert); }
 
 .info h2 { font-family: var(--pixel-font); font-size: 0.8rem; margin: 0 0 12px; }
 .info h3 { font-size: 1.2rem; margin: 14px 0 4px; color: var(--paper); }
@@ -78,4 +96,5 @@ canvas {
 @media (max-width: 1000px) {
   .layout { grid-template-columns: 1fr; }
   .stage { grid-template-columns: 1fr; }
+  .controls, .info { position: static; max-height: none; }
 }

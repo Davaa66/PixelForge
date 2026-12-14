@@ -22,7 +22,7 @@ Nama dan NPM anggota:
 | 1 | Farel Jonata | 2557051002 |
 | 2 | Reza Juansyahputra | 2517051052 |
 | 3 | Reval Fillah Shahada | 2517051072 |
-| 4 | Saffanda Azzahra | 2517051076 |
+| 4 | Saffanah Azzahra | 2517051076 |
 | 5 | Dava Bagas Maryadi | 2517051085 |
 
 ## Kontrak fungsi (jangan ubah nama/parameter tanpa diskusi)

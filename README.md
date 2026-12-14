@@ -19,11 +19,11 @@ Buka folder di VS Code, klik kanan `index.html`, pilih **Open with Live Server**
 Nama dan NPM anggota: 
 | Anggota | Nama | NPM |
 |---|---|---|
-| 1 | _(nama)_ | _(npm)_ |
+| 1 | Farel Jonata | 2557051002 |
 | 2 | Reza Juansyahputra | 2517051052 |
-| 3 | _(nama)_ | _(npm)_ |
-| 4 | _(nama)_ | _(npm)_ |
-| 5 | _(nama)_ | _(npm)_ |
+| 3 | Reval Fillah Shahada | 2517051072 |
+| 4 | Saffanda Azzahra | 2517051076 |
+| 5 | Dava Bagas Maryadi | 2517051085 |
 
 ## Kontrak fungsi (jangan ubah nama/parameter tanpa diskusi)
 

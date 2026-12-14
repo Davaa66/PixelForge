@@ -3,13 +3,15 @@
    ========================================================= */
 
 /**
- * Dilation dengan structuring element persegi size x size (size ganjil: 1,3,5).
- * Piksel hasil = 255 jika ADA minimal satu tetangga dalam SE yang bernilai 255.
- * @param {ImageData} mask  mask biner (0/255)
- * @param {number} size
- * @returns {ImageData}     mask baru
+ * Helper internal untuk menjalankan dilasi atau erosi pada mask biner (0/255)
+ * menggunakan structuring element persegi size x size (size ganjil: 1, 3, 5).
+ *
+ * @param {ImageData} mask     mask biner (0/255)
+ * @param {number} size        ukuran SE (1, 3, 5)
+ * @param {boolean} isDilate   true = dilasi, false = erosi
+ * @returns {ImageData}        mask baru (input tidak diubah)
  */
-function dilate(mask, size = 3) {
+function morphOp(mask, size = 3, isDilate = true) {
   const w = mask.width;
   const h = mask.height;
   const src = mask.data;
@@ -23,29 +25,34 @@ function dilate(mask, size = 3) {
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      let adaTepi = false;
+      let hasil = !isDilate;
 
-      if (radius === 0) {
-        // SE 1x1 hanya memeriksa piksel pusat itu sendiri
-        adaTepi = src[(y * w + x) * 4] >= 128;
-      } else {
-        for (let sy = -radius; sy <= radius && !adaTepi; sy++) {
-          const ny = y + sy;
-          if (ny < 0 || ny >= h) continue;
+      for (let sy = -radius; sy <= radius; sy++) {
+        const ny = y + sy;
+        let selesai = false;
 
-          for (let sx = -radius; sx <= radius; sx++) {
-            const nx = x + sx;
-            if (nx < 0 || nx >= w) continue;
+        for (let sx = -radius; sx <= radius; sx++) {
+          const nx = x + sx;
+          const dalamBatas = nx >= 0 && nx < w && ny >= 0 && ny < h;
+          const tepi = dalamBatas && src[(ny * w + nx) * 4] >= 128;
 
-            if (src[(ny * w + nx) * 4] >= 128) {
-              adaTepi = true;
-              break;
-            }
+          if (isDilate && tepi) {
+            // Dilasi: cukup 1 tetangga bernilai tepi (255) -> pusat jadi 255
+            hasil = true;
+            selesai = true;
+            break;
+          }
+          if (!isDilate && !tepi) {
+            // Erosi: jika ada 1 saja tetangga bernilai 0 (atau di luar batas) -> pusat jadi 0
+            hasil = false;
+            selesai = true;
+            break;
           }
         }
+        if (selesai) break;
       }
 
-      const val = adaTepi ? 255 : 0;
+      const val = hasil ? 255 : 0;
       const idx = (y * w + x) * 4;
       dst[idx] = val;
       dst[idx + 1] = val;
@@ -57,4 +64,44 @@ function dilate(mask, size = 3) {
   return out;
 }
 
-// OPSIONAL (A5): erode(mask, size), opening(mask, size), closing(mask, size)
+/**
+ * Dilation dengan structuring element persegi size x size (size ganjil: 1,3,5).
+ * Piksel hasil = 255 jika ADA minimal satu tetangga dalam SE yang bernilai 255.
+ * @param {ImageData} mask  mask biner (0/255)
+ * @param {number} size
+ * @returns {ImageData}     mask baru
+ */
+function dilate(mask, size = 3) {
+  return morphOp(mask, size, true);
+}
+
+/**
+ * Erosion dengan structuring element persegi size x size.
+ * Piksel hasil = 255 hanya jika SEMUA tetangga dalam SE bernilai 255.
+ * @param {ImageData} mask  mask biner (0/255)
+ * @param {number} size
+ * @returns {ImageData}     mask baru
+ */
+function erode(mask, size = 3) {
+  return morphOp(mask, size, false);
+}
+
+/**
+ * Opening (Erosion -> Dilation): menghapus bintik noise kecil pada mask tepi.
+ * @param {ImageData} mask
+ * @param {number} size
+ * @returns {ImageData}
+ */
+function opening(mask, size = 3) {
+  return dilate(erode(mask, size), size);
+}
+
+/**
+ * Closing (Dilation -> Erosion): menyambung celah kecil pada garis tepi yang terputus.
+ * @param {ImageData} mask
+ * @param {number} size
+ * @returns {ImageData}
+ */
+function closing(mask, size = 3) {
+  return erode(dilate(mask, size), size);
+}

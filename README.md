@@ -21,7 +21,7 @@ Nama dan NPM anggota:
 |---|---|---|
 | 1 | Dava Bagas Maryadi | 2517051085 |
 | 2 | Reza Juansyahputra | 2517051052 |
-| 3 | M. Farel Jonata P | 2557051002 |
+| 3 | M. Farrel Jonata P | 2557051002 |
 | 4 | Reval Fillah Shahada | 2517051072 |
 | 5 | Saffanah Azzahra | 2517051076 |
 
@@ -42,7 +42,7 @@ Nama dan NPM anggota:
 | `renderInfoPanel(info)` | info-panel.js | objek info | menulis ke panel |
 
 Aturan: fungsi menerima `ImageData` dan mengembalikan `ImageData` **baru**. Jangan mengubah masukan.
-Semua fungsi saat ini masih **STUB** (mengembalikan masukan). Ganti isinya sesuai TODO di tiap file.
+Semua fungsi sudah diimplementasikan secara manual pada array piksel (ImageData).
 
 ## Alur pipeline (ada di `main.js`)
 foto asli, downscale (A2), brightness/contrast (A3), kuantisasi palet (A3),

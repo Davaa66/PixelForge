@@ -9,7 +9,12 @@ function matrixToTable(m, digits = 2) {
   const rows = m.map(
     (r) =>
       '<tr>' +
-      r.map((v) => `<td>${Number(v).toFixed(digits).replace(/\.?0+$/, '')}</td>`).join('') +
+      r
+        .map((v) => {
+          const t = Number(v).toFixed(digits);
+          return `<td>${t.includes('.') ? t.replace(/\.?0+$/, '') : t}</td>`;
+        })
+        .join('') +
       '</tr>'
   );
   return `<table>${rows.join('')}</table>`;

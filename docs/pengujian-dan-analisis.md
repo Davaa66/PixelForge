@@ -5,7 +5,7 @@
 |---|---|---|---|
 | 1 | Dava Bagas Maryadi | 2517051085 | UI/UX & Integrasi Pipeline (`index.html`, `css/style.css`, `js/main.js`) |
 | 2 | Reza Juansyahputra | 2517051052 | Transformasi Geometri (`js/geometry.js`) |
-| 3 | Reval Fillah Shahada | 2517051072 | Konversi Warna & Binerisasi (`js/color.js`) |
+| 3 | M. Farel Jonata P  | 2557051002 | Konversi Warna & Binerisasi (`js/color.js`) |
 | 4 | Reval Fillah Shahada | 2517051072 | Edge Detection Sobel (`js/edge.js`) |
 | 5 | Saffanah Azzahra | 2517051076 | Morfologi, Info Panel, Pengujian & Dokumentasi (`js/morphology.js`, `js/info-panel.js`, `docs/`) |
 

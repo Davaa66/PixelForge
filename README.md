@@ -21,11 +21,11 @@ Nama dan NPM anggota:
 |---|---|---|
 | 1 | Dava Bagas Maryadi | 2517051085 |
 | 2 | Reza Juansyahputra | 2517051052 |
-| 3 | Farel Jonata | 2557051002 |
+| 3 | M. Farel Jonata P | 2557051002 |
 | 4 | Reval Fillah Shahada | 2517051072 |
 | 5 | Saffanah Azzahra | 2517051076 |
 
-## Kontrak fungsi (jangan ubah nama/parameter tanpa diskusi)
+## Kontrak fungsi
 
 | Fungsi | File | Masukan | Keluaran |
 |---|---|---|---|

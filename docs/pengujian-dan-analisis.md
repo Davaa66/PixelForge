@@ -3,11 +3,11 @@
 ## 1. Identitas Tim Pengembang
 | Anggota | Nama | NPM | Bagian |
 |---|---|---|---|
-| 1 | Farel Jonata | 2557051002 | UI/UX & Integrasi Pipeline (`index.html`, `css/style.css`, `js/main.js`) |
+| 1 | Dava Bagas Maryadi | 2517051085 | UI/UX & Integrasi Pipeline (`index.html`, `css/style.css`, `js/main.js`) |
 | 2 | Reza Juansyahputra | 2517051052 | Transformasi Geometri (`js/geometry.js`) |
 | 3 | Reval Fillah Shahada | 2517051072 | Konversi Warna & Binerisasi (`js/color.js`) |
-| 4 | Saffanah Azzahra | 2517051076 | Edge Detection Sobel (`js/edge.js`) |
-| 5 | Dava Bagas Maryadi | 2517051085 | Morfologi, Info Panel, Pengujian & Dokumentasi (`js/morphology.js`, `js/info-panel.js`, `docs/`) |
+| 4 | Reval Fillah Shahada | 2517051072 | Edge Detection Sobel (`js/edge.js`) |
+| 5 | Saffanah Azzahra | 2517051076 | Morfologi, Info Panel, Pengujian & Dokumentasi (`js/morphology.js`, `js/info-panel.js`, `docs/`) |
 
 ---
 
@@ -15,10 +15,12 @@
 
 | No | Modul / File | Deskripsi Bug / Temuan | Penanggung Jawab | Status |
 |---|---|---|---|---|
-| 1 | `js/edge.js` | Sebelumnya baris `return 0; // STUB` pada `convolveAt()` dan `return out;` pada `sobelEdge()` masih tertinggal sehingga *outline* tidak muncul. | Anggota 4 (Saffanda Azzahra) | Sudah diperbaiki |
-| 2 | `js/info-panel.js` | Pada fungsi `matrixToTable(m, 0)` (untuk Kernel Sobel `Gx` dan `Gy`), regex `.replace(/\.?0+$/, '')` ikut menghapus angka `0` bulat menjadi sel kosong pada kolom/baris tengah kernel. | Anggota 5 (Dava Bagas Maryadi) | Ditemukan saat pengujian |
-| 3 | `js/color.js` / Pengujian foto gelap | Pada `adjustBrightnessContrast()`, rumus `(v - 128) * contrast + 128 + brightness` jika dipakai bersama `contrast > 1` (`1.4`) pada foto sangat gelap membuat piksel gelap makin mendekati `0`, sehingga kenaikan `brightness (+45)` kurang terlihat. | Anggota 3 (Reval Fillah Shahada) / Catatan Parameter | Catatan analisis (turunkan contrast ke `<= 1.0` atau naikkan brightness lebih tinggi) |
-| 4 | `README.md` | Baris placeholder `_(nama)_` / `_(npm)_` lama masih tertinggal di tabel anggota akibat penggabungan edit. | Koordinator / Anggota 1 | Opsional dirapikan |
+| 1 | `README.md` | Baris placeholder `_(nama)_` / `_(npm)_` lama masih tertinggal di tabel anggota akibat penggabungan edit. | Anggota 1 (Dava Bagas Maryadi) | Sudah dirapikan |
+| 2 | `js/color.js` / Pengujian foto gelap | Pada `adjustBrightnessContrast()`, rumus `(v - 128) * contrast + 128 + brightness` jika dipakai bersama `contrast > 1` (`1.4`) pada foto sangat gelap membuat piksel gelap makin mendekati `0`, sehingga kenaikan `brightness (+45)` kurang terlihat. | Anggota 3 (M. Farrel Jonata P) | Catatan analisis (turunkan contrast ke `<= 1.0` atau naikkan brightness lebih tinggi) |
+| 3 | `js/edge.js` | Sebelumnya baris `return 0; // STUB` pada `convolveAt()` dan `return out;` pada `sobelEdge()` masih tertinggal sehingga *outline* tidak muncul. | Anggota 4 (Reval Fillah Shahada) | Sudah diperbaiki |
+| 4 | `js/info-panel.js` | Pada fungsi `matrixToTable(m, 0)` (untuk Kernel Sobel `Gx` dan `Gy`), regex `.replace(/\.?0+$/, '')` ikut menghapus angka `0` bulat menjadi sel kosong pada kolom/baris tengah kernel. | Anggota 4 (Saffanah Azzahra) | Ditemukan saat pengujian |
+
+
 
 ---
 

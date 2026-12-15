@@ -14,7 +14,6 @@
    - Penjelasan `js/edge.js`: konsep konvolusi 3×3 Pertemuan 9–10, kernel Sobel `Gx` dan `Gy`, perhitungan magnitudo gradien, penanganan piksel pinggir, dan pengaruh slider `Threshold tepi` (bisa tunjukkan mode tampilan *Peta tepi Sobel*).
 5. **Anggota 5 — Saffanah Azzahra (2517051076)**
    - **Tampilkan mode**: *Peta tepi + dilation* lalu *Sprite akhir*, sambil menggeser slider **Ketebalan outline (SE)** dari `1×1`, `3×3`, ke `5×5`.
-   - **Contoh teks yang bisa kamu baca di rekaman:**
      > *"Selanjutnya masuk ke tahap morfologi di file `js/morphology.js`. Setelah peta tepi biner didapatkan dari operator Sobel, kita gunakan operasi **Dilation** untuk menebalkan outline sprite sesuai slider ukuran Structuring Element: `1×1`, `3×3`, atau `5×5`. Prinsipnya, untuk setiap piksel, kita memeriksa tetangganya di dalam kotak Structuring Element; jika ada minimal satu tetangga yang bernilai tepi (`255`), maka piksel pusat ikut menjadi tepi. Selain `dilate`, modul ini juga menyediakan fungsi opsional `erode`, `opening` untuk membersihkan bintik noise, dan `closing` untuk menyambung celah kecil pada garis tepi.*
      >
      > *Semua parameter dari tiap tahap—mulai dari ukuran grid, matriks skala `3×3`, kotak warna dan kode HEX palet aktif, kernel Sobel `Gx/Gy`, nilai threshold, hingga ukuran Structuring Element—ditampilkan secara real-time di panel **Info Teknis** melalui `js/info-panel.js`.*

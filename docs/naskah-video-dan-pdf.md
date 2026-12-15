@@ -3,16 +3,16 @@
 ## 1. Pembagian Naskah Video Demo (OBS)
 
 ### Urutan Giliran Bicara
-1. **Anggota 1 — Farel Jonata (2557051002)**
+1. **Anggota 1 — Dava Bagas Maryadi (2517051085)**
    - Pembukaan: perkenalan kelompok, judul proyek *PixelForge: Retro Sprite Workshop*, dan tujuan aplikasi.
    - Demo UI & alur kerja di browser: unggah gambar / tombol *Pakai gambar contoh*, perbandingan Canvas Asli vs Hasil, geser slider real-time, panel Info Teknis, tombol *Reset*, dan *Unduh PNG*.
 2. **Anggota 2 — Reza Juansyahputra (2517051052)**
    - Penjelasan `js/geometry.js`: konsep transformasi geometri Pertemuan 7, matriks skala 3×3, *inverse mapping* pada `downscale` (rata-rata blok) dan `upscale` (*nearest neighbor* tanpa buram), serta fitur opsional `flipHorizontal`.
-3. **Anggota 3 — Reval Fillah Shahada (2517051072)**
+3. **Anggota 3 — Farel Jonata (2557051002)**
    - Penjelasan `js/color.js`: rumus luminance `grayscale` (`0.299R + 0.587G + 0.114B`), `adjustBrightnessContrast` beserta *clamping* `0–255`, dan `quantizePalette` memakai jarak warna Euclidean kuadrat ke palet retro (Game Boy, NES, Sepia, Monokrom, PICO-8).
-4. **Anggota 4 — Saffanda Azzahra (2517051076)**
+4. **Anggota 4 — Reval Fillah Shahada (2517051072)**
    - Penjelasan `js/edge.js`: konsep konvolusi 3×3 Pertemuan 9–10, kernel Sobel `Gx` dan `Gy`, perhitungan magnitudo gradien, penanganan piksel pinggir, dan pengaruh slider `Threshold tepi` (bisa tunjukkan mode tampilan *Peta tepi Sobel*).
-5. **Anggota 5 — Dava Bagas Maryadi (2517051085) [BAGIAN KAMU]**
+5. **Anggota 5 — Saffanah Azzahra (2517051076)**
    - **Tampilkan mode**: *Peta tepi + dilation* lalu *Sprite akhir*, sambil menggeser slider **Ketebalan outline (SE)** dari `1×1`, `3×3`, ke `5×5`.
    - **Contoh teks yang bisa kamu baca di rekaman:**
      > *"Selanjutnya masuk ke tahap morfologi di file `js/morphology.js`. Setelah peta tepi biner didapatkan dari operator Sobel, kita gunakan operasi **Dilation** untuk menebalkan outline sprite sesuai slider ukuran Structuring Element: `1×1`, `3×3`, atau `5×5`. Prinsipnya, untuk setiap piksel, kita memeriksa tetangganya di dalam kotak Structuring Element; jika ada minimal satu tetangga yang bernilai tepi (`255`), maka piksel pusat ikut menjadi tepi. Selain `dilate`, modul ini juga menyediakan fungsi opsional `erode`, `opening` untuk membersihkan bintik noise, dan `closing` untuk menyambung celah kecil pada garis tepi.*
